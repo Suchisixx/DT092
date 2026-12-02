@@ -1,0 +1,18 @@
+[2026-12-02 16:20:32] [INFO] ================================================================================
+[2026-12-02 16:20:32] [INFO] START: Automated End-to-End Verification (05_verify_all.py)
+[2026-12-02 16:20:32] [INFO] ================================================================================
+[2026-12-02 16:20:32] [INFO] [PASS] clean_workspace_no_legacy_artifacts — leftover_legacy=[]
+[2026-12-02 16:20:32] [INFO] [FAIL] survey_question_reference_preserved — data\Survey_Question.md
+[2026-12-02 16:20:32] [INFO] [FAIL] multigroup_dataset_exists — data\synthetic_PetricJust2025_multigroup.csv
+[2026-12-02 16:20:32] [INFO] [FAIL] multigroup_manifest_exists — data\data_manifest.json
+[2026-12-02 16:20:32] [INFO] [FAIL] sample_allocation_exists — data\sample_allocation.csv
+[2026-12-02 16:20:32] [INFO] [FAIL] dataset_declaration_exists — data\DATASET_DECLARATION.md
+[2026-12-02 16:20:32] [INFO] [FAIL] exact_18_canonical_tables_no_duplicates — found=0/18, missing=['table1_demographics.csv', 'table1_country_summary.csv', 'table2_cfa_measurement.csv', 'table2_cfa_fit_indices.csv', 'table3_correlations.csv', 'table4_descriptives.csv', 'table5_pooled_sem.csv', 'table5_sem_fit_indices.csv', 'table6_multigroup_sem.csv', 'table6_multigroup_sem_long.csv', 'table6_multigroup_fit.csv', 'table6_cross_group_tests.csv', 'table7_measurement_invariance.csv', 'table8_hypothesis_testing.csv', 'table9_robustness_hc3.csv', 'table9_country_ols_hc3.csv', 'table9_multiseed_raw_runs.csv', 'paper_comparison.csv'], extra_duplicates=[]
+[2026-12-02 16:20:32] [INFO] [PASS] all_csv_estimates_finite_no_nan_or_inf — non_finite_count=0 []
+[2026-12-02 16:20:32] [INFO] [PASS] all_p_values_strictly_in_0_1 — invalid_p_count=0 []
+[2026-12-02 16:20:32] [INFO] [PASS] no_averaged_p_values_in_multiseed_tables — averaged_p_cols=[]
+[2026-12-02 16:20:32] [INFO] [FAIL] all_3_markdown_reports_present — missing=['results_summary.md', 'methodology_and_assumptions.md', 'limitations.md']
+[2026-12-02 16:20:32] [INFO] [FAIL] execution_logs_present_and_converged_cleanly — missing_logs=['01_generate_multigroup_data.log', '02_cfa_and_descriptives.log', '03_multigroup_sem_invariance.log', '04_hypothesis_and_robustness.log'], log_errors=[]
+[2026-12-02 16:20:32] [INFO] ================================================================================
+[2026-12-02 16:20:32] [INFO] VERIFICATION SUMMARY: 4 / 12 checks PASSED
+[2026-12-02 16:20:32] [INFO] ================================================================================

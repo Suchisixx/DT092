@@ -27,11 +27,11 @@ REPO_ROOT = SCRIPT_DIR.parent
 VENV_SITE = REPO_ROOT / ".venv" / "Lib" / "site-packages"
 
 PIPELINE_STEPS = [
-    ("Stage 1: Multigroup Synthetic Data Generation", ["scripts/01_generate_multigroup_data.py", "--seed", "20261029"]),
-    ("Stage 2: CFA, Reliability & Descriptives (Tables 1-4)", ["scripts/02_cfa_and_descriptives.py"]),
-    ("Stage 3: Pooled/Multigroup SEM & Invariance (Tables 5-7)", ["scripts/03_multigroup_sem_invariance.py"]),
-    ("Stage 4: Hypotheses, OLS-HC3/5-Seed Robustness & Paper Comparison (Tables 8-9)", ["scripts/04_hypothesis_and_robustness.py"]),
-    ("Stage 5: Automated Forensic Verification Gate", ["scripts/05_verify_all.py"]),
+    ("Stage 1: Multigroup Synthetic Data Generation", ["scripts/01_midterm_replication/01_generate_multigroup_data.py", "--seed", "20261029"]),
+    ("Stage 2: CFA, Reliability & Descriptives (Tables 1-4)", ["scripts/01_midterm_replication/02_cfa_and_descriptives.py"]),
+    ("Stage 3: Pooled/Multigroup SEM & Invariance (Tables 5-7)", ["scripts/01_midterm_replication/03_multigroup_sem_invariance.py"]),
+    ("Stage 4: Hypotheses, OLS-HC3/5-Seed Robustness & Paper Comparison (Tables 8-9)", ["scripts/01_midterm_replication/04_hypothesis_and_robustness.py"]),
+    ("Stage 5: Automated Forensic Verification Gate", ["scripts/01_midterm_replication/05_verify_all.py"]),
 ]
 
 

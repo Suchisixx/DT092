@@ -60,18 +60,17 @@ class TestTier4RealWorldScenariosAndIntegration(unittest.TestCase):
             self.skipTest(f"Pipeline reports directory {self.REPORTS_DIR} not yet generated")
 
         expected_reports = [
-            "results_summary.md",
-            "methodology_and_assumptions.md",
-            "limitations.md",
+            ("results_summary.md", self.REPORTS_DIR / "results_summary.md"),
+            ("methodology_and_assumptions.md", PROJECT_ROOT / "docs" / "03_methodology_and_models" / "methodology_and_assumptions.md"),
+            ("limitations.md", PROJECT_ROOT / "docs" / "03_methodology_and_models" / "limitations.md"),
         ]
-        for rep in expected_reports:
-            rep_path = self.REPORTS_DIR / rep
+        for rep, rep_path in expected_reports:
             self.assertTrue(rep_path.exists(), f"Deliverable report missing: {rep}")
             self.assertGreater(rep_path.stat().st_size, 500, f"Report {rep} is unexpectedly small")
 
     def test_03_automated_verification_script_execution(self):
         """Kịch bản: Thực thi trực tiếp scripts/05_verify_all.py và xác nhận mã thoát bằng 0."""
-        verify_script = PROJECT_ROOT / "scripts" / "05_verify_all.py"
+        verify_script = PROJECT_ROOT / "scripts" / "01_midterm_replication" / "05_verify_all.py"
         self.assertTrue(verify_script.exists(), f"Verification script missing: {verify_script}")
 
         python_exe = sys.executable
@@ -82,7 +81,7 @@ class TestTier4RealWorldScenariosAndIntegration(unittest.TestCase):
     def test_04_pipeline_reproducibility_and_checksum_stability(self):
         """Kịch bản: Xác minh mã băm SHA-256 trong data_manifest.json khớp tuyệt đối với tập dữ liệu hiện tại."""
         manifest_path = self.DATA_DIR / "data_manifest.json"
-        dataset_path = self.DATA_DIR / "synthetic_multigroup.csv"
+        dataset_path = self.DATA_DIR / "synthetic_PetricJust2025_multigroup.csv"
         if not (manifest_path.exists() and dataset_path.exists()):
             self.skipTest("Synthetic data or manifest not yet generated")
 

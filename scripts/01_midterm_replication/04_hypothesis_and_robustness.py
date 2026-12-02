@@ -7,7 +7,7 @@ và Xuất báo cáo tổng hợp Markdown (reports/results_summary.md, reports/
 
 Cam kết tính toàn vẹn học thuật & tính toán:
 - Không gán cứng hoặc bịa đặt bất kỳ ước lượng mô phỏng nào; toàn bộ thống kê đều được tính động
-  trực tiếp từ `data/synthetic_multigroup.csv` và kết quả ước lượng mô hình thực tế.
+  trực tiếp từ `data/synthetic_PetricJust2025_multigroup.csv` và kết quả ước lượng mô hình thực tế.
 - Thí nghiệm lặp đa hạt giống (multi-seed) thực thi 5 hạt giống tất định độc lập (20261029..20261102),
   lưu từng lần chạy riêng biệt vào `results/tables/table9_multiseed_raw_runs.csv`, và TUYỆT ĐỐI KHÔNG lấy trung bình cộng giá trị p.
 """
@@ -44,7 +44,7 @@ TABLES_DIR = REPO_ROOT / "results" / "tables"
 LOGS_DIR = REPO_ROOT / "results" / "logs"
 REPORTS_DIR = REPO_ROOT / "reports"
 
-DATA_FILE = DATA_DIR / "synthetic_multigroup.csv"
+DATA_FILE = DATA_DIR / "synthetic_PetricJust2025_multigroup.csv"
 SAMPLE_ALLOC_FILE = DATA_DIR / "sample_allocation.csv"
 LOG_FILE = LOGS_DIR / "04_hypothesis_and_robustness.log"
 
@@ -950,7 +950,7 @@ def write_markdown_reports(
 
 **Project Title:** Mô hình văn hóa báo cáo phishing trong tổ chức giả lập (Multigroup SEM Replication)  
 **Target Reference:** Petrič, G., & Just, J. N. (2025). *Information security culture and phishing-reporting model: structural equivalence across Germany, UK, and USA*. *Journal of Cybersecurity*, 11(1), tyaf011. DOI: `10.1093/cybsec/tyaf011`  
-**Synthetic Dataset:** `data/synthetic_multigroup.csv` ($N = 1,017$: Germany $n = 306$, UK $n = 205$, USA $n = 506$; `seed = 20261029`)  
+**Synthetic Dataset:** `data/synthetic_PetricJust2025_multigroup.csv` ($N = 1,017$: Germany $n = 306$, UK $n = 205$, USA $n = 506$; `seed = 20261029`)  
 **Ethical & Provenance Notice:** **100% computer-simulated synthetic data.** Group labels (`DE`, `UK`, `US`) represent parameterized simulation subsamples and **do NOT** represent genuine empirical survey responses from real employees in Germany, the UK, or the USA.
 
 ---
@@ -1057,14 +1057,14 @@ To verify that inferences are robust to non-normality, heteroskedasticity, and r
     limitations_md = f"""# Methodological Limitations, Boundary Conditions & Course Report Guidance
 
 **Project:** DT092 Multigroup SEM Replication (Petrič & Just, 2025)  
-**Dataset Scope:** Computer-simulated synthetic data (`data/synthetic_multigroup.csv`, $N = 1,017$)  
+**Dataset Scope:** Computer-simulated synthetic data (`data/synthetic_PetricJust2025_multigroup.csv`, $N = 1,017$)  
 **Date:** 2026-10-30  
 
 ---
 
 ## 1. Non-Empirical Synthetic Data Limitation (Primary Epistemic Boundary)
 
-1. **Not Real Human Respondents**: The dataset `data/synthetic_multigroup.csv` ($N = 1,017$: `DE = 306`, `UK = 205`, `US = 506`) is **100% computer-generated synthetic data** produced via a parameterized Gaussian-copula latent variable Data Generating Process (`scripts/01_generate_multigroup_data.py`, `seed = 20261029`).
+1. **Not Real Human Respondents**: The dataset `data/synthetic_PetricJust2025_multigroup.csv` ($N = 1,017$: `DE = 306`, `UK = 205`, `US = 506`) is **100% computer-generated synthetic data** produced via a parameterized Gaussian-copula latent variable Data Generating Process (`scripts/01_generate_multigroup_data.py`, `seed = 20261029`).
 2. **Scope of Valid Claims**: Because the original Valicon panel microdata from Petrič & Just (2025) are not publicly available, this experiment validates **computational pipeline reproducibility, parameter recovery, measurement invariance mechanics, and cross-estimator sensitivity**—it does **not** constitute independent empirical evidence about actual German, British, or American employees.
 3. **No Post-Hoc Data Tweaking**: All simulation parameters were fixed *a priori* from published Table 1, Table 4, and Table 6 benchmarks before estimation. Where finite-sample sampling variance or ordinal discretization produced discrepancies relative to published coefficients (documented transparently in `results/tables/paper_comparison.csv`), values were **never** manually adjusted or cherry-picked.
 
@@ -1107,7 +1107,7 @@ To verify that inferences are robust to non-normality, heteroskedasticity, and r
 - [x] **Present Both Measurement Invariance (Table 7) and Multigroup SEM (Table 6)**: Highlight that Metric ($|\\Delta\\text{{CFI}}| = 0.0001$) and Scalar ($|\\Delta\\text{{CFI}}| = 0.0008$) invariance are established *before* comparing national regression paths.
 - [x] **Discuss the Communication Paradox (`H3a/H3b` negative vs. `H3c` positive)**: Explain substantively why top-down security communication can trigger compliance fatigue (lowering general attitudes) while simultaneously providing actionable operational cues that boost actual phishing reporting.
 - [x] **Include Estimator Comparison (`MLW` + `OLS-HC3` vs. `WLSMV`)**: Cite Section 2 of `methodology_and_assumptions.md` to explain attenuation of $R^2$ and near-zero synthetic RMSEA—demonstrating graduate-level methodological rigor.
-- [ ] **Optional Future Extension (If R `lavaan` Environment Becomes Available)**: Run `lavaan::sem(..., ordered = c("REPORT"), estimator = "WLSMV", group = "country")` directly on `data/synthetic_multigroup.csv` to quantify exact empirical attenuation between Python `MLW` and R `WLSMV` on the identical dataset.
+- [ ] **Optional Future Extension (If R `lavaan` Environment Becomes Available)**: Run `lavaan::sem(..., ordered = c("REPORT"), estimator = "WLSMV", group = "country")` directly on `data/synthetic_PetricJust2025_multigroup.csv` to quantify exact empirical attenuation between Python `MLW` and R `WLSMV` on the identical dataset.
 """
 
     (REPORTS_DIR / "results_summary.md").write_text(results_md.strip() + "\n", encoding="utf-8")

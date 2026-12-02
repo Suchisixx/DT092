@@ -37,8 +37,10 @@ from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
 SCRIPT_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SCRIPT_DIR.parent
+REPO_ROOT = SCRIPT_DIR.parent.parent
 DATA_DIR = REPO_ROOT / "data"
+DOCS_DATA_DIR = REPO_ROOT / "docs" / "02_datasets_and_provenance"
+DOCS_MODEL_DIR = REPO_ROOT / "docs" / "03_methodology_and_models"
 RESULTS_DIR = REPO_ROOT / "results"
 TABLES_DIR = RESULTS_DIR / "tables"
 LOGS_DIR = RESULTS_DIR / "logs"
@@ -157,7 +159,7 @@ def run_all_verifications(logger: logging.Logger) -> Tuple[bool, List[Dict[str, 
         f"leftover_legacy={leftover_legacy}",
     )
 
-    survey_q = DATA_DIR / "Survey_Question.md"
+    survey_q = DOCS_DATA_DIR / "Survey_Question.md"
     record(
         "survey_question_reference_preserved",
         survey_q.exists() and survey_q.stat().st_size > 500,
@@ -165,10 +167,10 @@ def run_all_verifications(logger: logging.Logger) -> Tuple[bool, List[Dict[str, 
     )
 
     # 2. Xác minh bộ dữ liệu tổng hợp đa nhóm và tệp siêu dữ liệu manifest
-    mg_csv = DATA_DIR / "synthetic_multigroup.csv"
+    mg_csv = DATA_DIR / "synthetic_PetricJust2025_multigroup.csv"
     mg_manifest = DATA_DIR / "data_manifest.json"
     mg_alloc = DATA_DIR / "sample_allocation.csv"
-    mg_decl = DATA_DIR / "DATASET_DECLARATION.md"
+    mg_decl = DOCS_DATA_DIR / "DATASET_DECLARATION.md"
     for p, label in [
         (mg_csv, "multigroup_dataset_exists"),
         (mg_manifest, "multigroup_manifest_exists"),
@@ -298,7 +300,12 @@ def run_all_verifications(logger: logging.Logger) -> Tuple[bool, List[Dict[str, 
         )
 
     # 6. Xác minh đầy đủ 3 báo cáo Markdown và 4 tệp nhật ký chạy mô hình hội tụ không lỗi
-    missing_reports = [r for r in REQUIRED_REPORTS if not (REPORTS_DIR / r).exists() or (REPORTS_DIR / r).stat().st_size < 500]
+    report_map = {
+        "results_summary.md": REPORTS_DIR / "results_summary.md",
+        "methodology_and_assumptions.md": DOCS_MODEL_DIR / "methodology_and_assumptions.md",
+        "limitations.md": DOCS_MODEL_DIR / "limitations.md",
+    }
+    missing_reports = [r for r in REQUIRED_REPORTS if not report_map[r].exists() or report_map[r].stat().st_size < 500]
     record("all_3_markdown_reports_present", len(missing_reports) == 0, f"missing={missing_reports}")
 
     missing_logs = [lg for lg in REQUIRED_LOGS if not (LOGS_DIR / lg).exists() or (LOGS_DIR / lg).stat().st_size == 0]

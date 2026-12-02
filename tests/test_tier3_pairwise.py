@@ -19,7 +19,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 class TestTier3PairwiseAndCrossFeature(unittest.TestCase):
     """Tầng 3: Kết hợp từng cặp, hợp đồng giao diện và bất biến liên tính năng"""
 
-    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_multigroup.csv"
+    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_PetricJust2025_multigroup.csv"
     TABLES_DIR = PROJECT_ROOT / "results" / "tables"
 
     def test_01_data_generator_output_fed_into_cfa(self):
@@ -152,8 +152,8 @@ class TestTier3PairwiseAndCrossFeature(unittest.TestCase):
                                            f"Fornell-Larcker violation: sqrt(AVE) of {c1} ({sqrt_ave:.3f}) <= r({c1}, {c2}) ({r_val:.3f})")
 
     def test_06_survey_questions_align_with_multigroup_schema(self):
-        """Liên tính năng: Tệp Survey_Question.md định nghĩa đầy đủ 24 biến chỉ báo, TOOL và REPORT trong synthetic_multigroup.csv."""
-        survey_doc = PROJECT_ROOT / "data" / "Survey_Question.md"
+        """Liên tính năng: Tệp Survey_Question.md định nghĩa đầy đủ 24 biến chỉ báo, TOOL và REPORT trong synthetic_PetricJust2025_multigroup.csv."""
+        survey_doc = PROJECT_ROOT / "docs" / "02_datasets_and_provenance" / "Survey_Question.md"
         self.assertTrue(survey_doc.exists(), "data/Survey_Question.md missing")
         doc_text = survey_doc.read_text(encoding="utf-8")
         for c in ["NORM", "AWARE", "KNOW", "COMM", "ATT", "RESP"]:

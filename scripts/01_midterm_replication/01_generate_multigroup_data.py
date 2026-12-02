@@ -452,7 +452,7 @@ def compile_data_manifest(
             "generated_utc": datetime.now(timezone.utc).isoformat(),
         },
         "data_provenance": {
-            "generator_script": "scripts/01_generate_multigroup_data.py",
+            "generator_script": "scripts/01_midterm_replication/01_generate_multigroup_data.py",
             "random_seed": seed,
             "rng_algorithm": "NumPy PCG64 default_rng via SeedSequence.spawn(3)",
             "output_sha256": output_hash,
@@ -507,7 +507,7 @@ def write_dataset_declaration(output_dir: Path) -> Path:
 
 **Project:** DT092 Information Security Culture & Phishing-Reporting Multigroup SEM Replication  
 **Reference Paper:** Petrič, G., & Just, J. N. (2025). *Information security culture and phishing-reporting model: structural equivalence across Germany, UK, and USA*. *Journal of Cybersecurity*, 11(1), tyaf011. DOI: [10.1093/cybsec/tyaf011](https://academic.oup.com/cybersecurity/article/11/1/tyaf011/8128837)  
-**File Associated:** `data/synthetic_multigroup.csv`  
+**File Associated:** `data/synthetic_PetricJust2025_multigroup.csv`  
 
 ---
 
@@ -547,7 +547,7 @@ def main() -> int:
         "--output",
         type=Path,
         default=None,
-        help="Target path for synthetic CSV (default: data/synthetic_multigroup.csv)",
+        help="Target path for synthetic CSV (default: data/synthetic_PetricJust2025_multigroup.csv)",
     )
     parser.add_argument(
         "--manifest",
@@ -576,7 +576,7 @@ def main() -> int:
     args = parser.parse_args()
 
     repo_root = args.repo_root or get_repo_root()
-    output_path = args.output or (repo_root / "data" / "synthetic_multigroup.csv")
+    output_path = args.output or (repo_root / "data" / "synthetic_PetricJust2025_multigroup.csv")
     manifest_path = args.manifest or (repo_root / "data" / "data_manifest.json")
     log_file = args.log_file or (
         repo_root / "results" / "logs" / "01_generate_multigroup_data.log"

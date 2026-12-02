@@ -1,0 +1,4 @@
+model_version,sample_size,chi2,df,chi2_df_ratio,p_value,cfi,tli,rmsea,srmr,aic,bic,r2_att,r2_resp,r2_report
+1. Raw Uncleaned Baseline SEM (N=842),842,1978.1977,308,6.4227,0.0,0.869,0.8498,0.0803,0.0887,135.3012,466.8058,0.0462,0.381,0.2902
+2. Clean Data Baseline SEM (N=761),761,1837.5522,308,5.9661,0.0,0.8658,0.8462,0.0808,0.0897,135.1707,459.595,0.0505,0.4277,0.3429
+"3. Clean Data Finetuned SEM (MI + Correlated Disturbances, N=761)",761,1681.1017,297,5.6603,0.0,0.8785,0.8556,0.0783,0.089,157.5819,532.9872,0.0487,0.4456,0.3415

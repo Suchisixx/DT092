@@ -584,8 +584,8 @@ def main() -> int:
     args = parser.parse_args()
 
     # Xác định các đường dẫn thư mục và tệp tin
-    repo_root = args.repo_root or Path(__file__).resolve().parent.parent
-    data_path = args.data_path or (repo_root / "data" / "synthetic_multigroup.csv")
+    repo_root = args.repo_root or Path(__file__).resolve().parents[2]
+    data_path = args.data_path or (repo_root / "data" / "synthetic_PetricJust2025_multigroup.csv")
     tables_dir = args.tables_dir or (repo_root / "results" / "tables")
     logs_dir = args.logs_dir or (repo_root / "results" / "logs")
     log_file = args.log_file or (logs_dir / "02_cfa_and_descriptives.log")

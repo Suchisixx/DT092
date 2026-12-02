@@ -1,0 +1,9 @@
+mediation_pathway,step1_beta,step2_beta,indirect_std_effect,sobel_z,sobel_p,mediation_significant
+NORM -> ATT -> REPORT,0.0828,0.1135,0.0094,1.6348,0.1021,Marginal / No
+NORM -> RESP -> REPORT,0.1903,0.1814,0.0345,2.9314,0.0034,YES (p < 0.05)
+AWARE -> ATT -> REPORT,0.0791,0.1135,0.009,1.6082,0.1078,Marginal / No
+AWARE -> RESP -> REPORT,0.3286,0.1814,0.0596,3.535,0.0004,YES (p < 0.05)
+COMM -> ATT -> REPORT,-0.0293,0.1135,-0.0033,-0.6791,0.4971,Marginal / No
+COMM -> RESP -> REPORT,0.0019,0.1814,0.0004,0.0465,0.9629,Marginal / No
+KNOW -> ATT -> REPORT,0.1508,0.1135,0.0171,2.4051,0.0162,YES (p < 0.05)
+KNOW -> RESP -> REPORT,0.3932,0.1814,0.0713,3.5281,0.0004,YES (p < 0.05)

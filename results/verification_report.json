@@ -1,5 +1,5 @@
 {
-  "verified_utc": "2026-11-03T03:59:26.550017+00:00",
+  "verified_utc": "2026-12-02T09:22:17.974311+00:00",
   "all_checks_passed": true,
   "checks_passed": 17,
   "checks_total": 17,
@@ -12,12 +12,12 @@
     {
       "check": "survey_question_reference_preserved",
       "passed": true,
-      "detail": "data\\Survey_Question.md"
+      "detail": "docs\\02_datasets_and_provenance\\Survey_Question.md"
     },
     {
       "check": "multigroup_dataset_exists",
       "passed": true,
-      "detail": "data\\synthetic_multigroup.csv"
+      "detail": "data\\synthetic_PetricJust2025_multigroup.csv"
     },
     {
       "check": "multigroup_manifest_exists",
@@ -32,7 +32,7 @@
     {
       "check": "dataset_declaration_exists",
       "passed": true,
-      "detail": "data\\DATASET_DECLARATION.md"
+      "detail": "docs\\02_datasets_and_provenance\\DATASET_DECLARATION.md"
     },
     {
       "check": "multigroup_dataset_sha256_matches_manifest",

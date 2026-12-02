@@ -1,0 +1,44 @@
+{
+  "dataset_nature": "100% REAL-WORLD EMPIRICAL SURVEY DATA (NO SYNTHETIC GENERATION)",
+  "sources": [
+    {
+      "cohort_code": "NL",
+      "region": "Netherlands (Dutch Workforce)",
+      "title": "Dataset on Phishing Detection Behavior, Communication Intensity, and Security-Related Stress in the Dutch Workforce",
+      "repository": "Zenodo / Kaggle Mirror (Phishing Awareness Dataset for Security Breaches)",
+      "doi": "10.5281/zenodo.15579213",
+      "raw_file": "zenodo_15579213_Final_Dataset.csv",
+      "raw_sha256": "f79ac5d48510fb839f0eadf714e87f92b0159a00f602b48f7e60444fe21a933c",
+      "raw_n": 161,
+      "clean_n": 131
+    },
+    {
+      "cohort_code": "EU",
+      "region": "European Multi-Country Enterprise Workforce (13 Countries)",
+      "title": "Working from home during COVID-19 crisis - A Cyber-Security Culture Assessment Survey",
+      "repository": "Mendeley Data (Security Journal, Georgiadou et al., 2022)",
+      "doi": "10.17632/59tp8sdgr8.2",
+      "raw_file": "mendeley_59tp8sdgr8_v2_Working from home during COVID-19 crisis - Analysis.xlsx",
+      "raw_sha256": "5219123bdd052bdefdd9a7832a9a3c1a323f32055f8c73a2bf5bf46acaaafc75",
+      "raw_n": 264,
+      "clean_n": 254
+    },
+    {
+      "cohort_code": "IN",
+      "region": "India Financial Sector Workforce",
+      "title": "A cross-sectional dataset on information security policy compliance and employee behavioural factors in Indian financial sector",
+      "repository": "Mendeley Data",
+      "doi": "10.17632/d85b23hvpw.2",
+      "raw_file": "mendeley_d85b23hvpw_v2_Dataset.xlsx",
+      "raw_sha256": "564a9745d5d4927755a73c87b8f599c1ce17453c686b7d9e66d71521ad0e503c",
+      "raw_n": 417,
+      "clean_n": 376
+    }
+  ],
+  "total_raw_n": 842,
+  "total_clean_n": 761,
+  "clean_csv_sha256": "642e64d5ee4cfc1f5b0363503ce3d0c38f295a776defff66261703a946561f08",
+  "harman_single_factor_variance_pct_raw": 26.86,
+  "harman_single_factor_variance_pct_clean": 27.17,
+  "harman_cmb_passed_below_50pct": true
+}

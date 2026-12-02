@@ -1,0 +1,9 @@
+comm_intensity_level,expected_attitude_att,expected_report_no_tool,expected_report_with_tool,tool_synergy_lift,behavioral_regime
+1.5,3.5892,4.037,4.4866,0.4496,1. Under-Communication Deficit (Low Awareness)
+2.0,3.5683,4.0427,4.4763,0.4336,1. Under-Communication Deficit (Low Awareness)
+2.5,3.6035,4.1152,4.4516,0.3364,1. Under-Communication Deficit (Low Awareness)
+3.0,3.6005,4.1607,4.4271,0.2664,2. Optimal Participatory Regime (Peak Synergy)
+3.5,3.5302,4.2001,4.4474,0.2473,2. Optimal Participatory Regime (Peak Synergy)
+4.0,3.4328,4.1155,4.394,0.2786,3. Alert Fatigue & Boomerang Saturation (Overload)
+4.5,3.4385,4.1366,4.4426,0.306,3. Alert Fatigue & Boomerang Saturation (Overload)
+5.0,3.5574,4.2334,4.5534,0.32,3. Alert Fatigue & Boomerang Saturation (Overload)

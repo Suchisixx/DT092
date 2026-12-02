@@ -1,0 +1,4 @@
+model_version,sample_size,chi2,df,chi2_df_ratio,p_value,cfi,tli,rmsea,srmr,aic,bic,r2_att,r2_resp,r2_report
+Cohort NL: Netherlands Workforce (n=131),131,645.2392,308,2.0949,0.0,0.7851,0.7537,0.0918,0.1254,130.149,331.4128,0.1096,0.1595,0.1351
+Cohort EU: European 13-Country Workforce (n=254),254,1951.0615,308,6.3346,0.0,0.6859,0.64,0.1452,0.1183,124.6373,372.2507,0.0149,0.2323,0.5035
+Cohort IN: India Financial Workforce (n=376),376,1024.695,308,3.3269,0.0,0.9263,0.9156,0.0788,0.0589,134.5495,409.6207,0.0827,0.2106,0.1281

@@ -20,7 +20,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 class TestTier2BoundariesAndCornerCases(unittest.TestCase):
     """Tầng 2: Kiểm thử toàn diện giá trị biên, trường hợp đặc biệt và điều kiện cực hạn"""
 
-    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_multigroup.csv"
+    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_PetricJust2025_multigroup.csv"
 
     def _load_data_if_available(self):
         if not self.DATA_PATH.exists():

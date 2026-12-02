@@ -41,7 +41,7 @@ from semopy import Model, calc_stats
 # -----------------------------------------------------------------------------
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parent
-DATA_FILE = REPO_ROOT / "data" / "synthetic_multigroup.csv"
+DATA_FILE = REPO_ROOT / "data" / "synthetic_PetricJust2025_multigroup.csv"
 TABLES_DIR = REPO_ROOT / "results" / "tables"
 LOGS_DIR = REPO_ROOT / "results" / "logs"
 

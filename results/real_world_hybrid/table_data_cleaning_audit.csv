@@ -1,0 +1,5 @@
+cohort,doi,raw_n,corrupted_code6_or_missing,speedster_or_straightliner,mahalanobis_outliers,clean_n,retention_rate_pct
+NL (Netherlands Workforce - Zenodo/Kaggle),10.5281/zenodo.15579213,161,18,12,0,131,81.37
+EU (European 13-Country Workforce - Mendeley Data),10.17632/59tp8sdgr8.2,264,3,7,0,254,96.21
+IN (India Financial Sector Workforce - Mendeley Data),10.17632/d85b23hvpw.2,417,0,12,29,376,90.17
+POOLED TOTAL (3 Real Empirical Cohorts),10.5281/zenodo.15579213; 10.17632/59tp8sdgr8.2; 10.17632/d85b23hvpw.2,842,21,31,29,761,90.38

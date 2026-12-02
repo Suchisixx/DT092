@@ -40,7 +40,7 @@ class TestF01_CleanWorkspaceAndPipelineStructure(unittest.TestCase):
 
     def test_04_survey_question_reference_preserved(self):
         """Xác minh tài liệu tham chiếu bảng câu hỏi tiếng Việt 26 mục được giữ nguyên tại data/Survey_Question.md."""
-        sq_path = PROJECT_ROOT / "data" / "Survey_Question.md"
+        sq_path = PROJECT_ROOT / "docs" / "02_datasets_and_provenance" / "Survey_Question.md"
         self.assertTrue(sq_path.exists(), "data/Survey_Question.md missing")
         self.assertGreater(sq_path.stat().st_size, 500, "Survey_Question.md unexpectedly small")
 
@@ -54,7 +54,7 @@ class TestF01_CleanWorkspaceAndPipelineStructure(unittest.TestCase):
             "04_hypothesis_and_robustness.py",
             "05_verify_all.py",
         }
-        found_scripts = {p.name for p in (PROJECT_ROOT / "scripts").glob("*.py")}
+        found_scripts = {p.name for p in (PROJECT_ROOT / "scripts" / "01_midterm_replication").glob("*.py")}
         self.assertEqual(found_scripts, expected_scripts, f"Scripts mismatch: {found_scripts ^ expected_scripts}")
 
 
@@ -64,8 +64,8 @@ class TestF02_DeduplicatedCanonicalDeliverables(unittest.TestCase):
     EXPECTED_MULTIGROUP_SHA256 = "52c161dcd96ff568228e74c9c6517f2c2423f4bb2bee0860b511912d4aae5cbe"
 
     def test_01_multigroup_data_sha256_deterministic(self):
-        """Xác minh mã băm SHA-256 của data/synthetic_multigroup.csv khớp tuyệt đối với đầu ra tất định seed=20261029."""
-        data_path = PROJECT_ROOT / "data" / "synthetic_multigroup.csv"
+        """Xác minh mã băm SHA-256 của data/synthetic_PetricJust2025_multigroup.csv khớp tuyệt đối với đầu ra tất định seed=20261029."""
+        data_path = PROJECT_ROOT / "data" / "synthetic_PetricJust2025_multigroup.csv"
         self.assertTrue(data_path.exists(), "Multigroup dataset not found")
         with open(data_path, "rb") as f:
             computed_hash = hashlib.sha256(f.read()).hexdigest()
@@ -74,7 +74,7 @@ class TestF02_DeduplicatedCanonicalDeliverables(unittest.TestCase):
 
     def test_02_dataset_declaration_exists(self):
         """Xác minh bản tuyên bố đạo đức về dữ liệu mô phỏng tồn tại tại data/DATASET_DECLARATION.md."""
-        decl = PROJECT_ROOT / "data" / "DATASET_DECLARATION.md"
+        decl = PROJECT_ROOT / "docs" / "02_datasets_and_provenance" / "DATASET_DECLARATION.md"
         self.assertTrue(decl.exists(), "data/DATASET_DECLARATION.md missing")
         txt = decl.read_text(encoding="utf-8").lower()
         self.assertTrue("synthetic" in txt and "not" in txt)
@@ -121,7 +121,7 @@ class TestF02_DeduplicatedCanonicalDeliverables(unittest.TestCase):
 class TestF03_MultigroupSampleAllocation(unittest.TestCase):
     """F03: Sinh dữ liệu tổng hợp đa nhóm 3 quốc gia (DE=306, UK=205, US=506)"""
 
-    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_multigroup.csv"
+    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_PetricJust2025_multigroup.csv"
 
     def _load_data_if_available(self):
         if not self.DATA_PATH.exists():
@@ -165,7 +165,7 @@ class TestF03_MultigroupSampleAllocation(unittest.TestCase):
 class TestF04_IndicatorSimulationAndCoding(unittest.TestCase):
     """F04: Mô phỏng biến chỉ báo & mã hóa đảo chiều"""
 
-    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_multigroup.csv"
+    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_PetricJust2025_multigroup.csv"
 
     def _load_data_if_available(self):
         if not self.DATA_PATH.exists():
@@ -224,7 +224,7 @@ class TestF05_DataManifestAndChecksums(unittest.TestCase):
     """F05: Hồ sơ đặc tả dữ liệu đa nhóm & mã kiểm tra toàn vẹn (Manifest & Checksums)"""
 
     MANIFEST_PATH = PROJECT_ROOT / "data" / "data_manifest.json"
-    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_multigroup.csv"
+    DATA_PATH = PROJECT_ROOT / "data" / "synthetic_PetricJust2025_multigroup.csv"
 
     def _load_manifest_if_available(self):
         if not self.MANIFEST_PATH.exists():
@@ -851,9 +851,15 @@ class TestF17_ReportingArtifacts(unittest.TestCase):
     """F17: Các báo cáo tổng hợp đầu ra (Reporting Artifacts)"""
 
     REPORTS_DIR = PROJECT_ROOT / "reports"
+    DOCS_MODEL_DIR = PROJECT_ROOT / "docs" / "03_methodology_and_models"
+
+    def _resolve_report_path(self, filename):
+        if filename in ("methodology_and_assumptions.md", "limitations.md"):
+            return self.DOCS_MODEL_DIR / filename
+        return self.REPORTS_DIR / filename
 
     def _check_report_file(self, filename):
-        path = self.REPORTS_DIR / filename
+        path = self._resolve_report_path(filename)
         if not path.exists():
             self.skipTest(f"Milestone M4 in progress: {path} not yet generated")
         with open(path, "r", encoding="utf-8") as f:
@@ -882,19 +888,18 @@ class TestF17_ReportingArtifacts(unittest.TestCase):
         self.assertTrue("synthetic" in content.lower() or "simulated" in content.lower())
 
     def test_05_all_3_reports_present(self):
-        """Xác minh đủ cả 3 báo cáo cốt lõi hiện diện trong thư mục reports/."""
+        """Xác minh đủ cả 3 báo cáo cốt lõi hiện diện trong thư mục reports/ và docs/."""
         if not self.REPORTS_DIR.exists():
             self.skipTest(f"Milestone M4 in progress: {self.REPORTS_DIR} not yet generated")
-        files = [f.name for f in self.REPORTS_DIR.glob("*.md")]
         expected = ["results_summary.md", "methodology_and_assumptions.md", "limitations.md"]
         for e in expected:
-            self.assertIn(e, files, f"Missing report: {e}")
+            self.assertTrue(self._resolve_report_path(e).exists(), f"Missing report: {e}")
 
 
 class TestF18_AutomatedVerificationScript(unittest.TestCase):
     """F18: Hợp đồng kịch bản kiểm định tự động toàn diện"""
 
-    VERIFY_SCRIPT = PROJECT_ROOT / "scripts" / "05_verify_all.py"
+    VERIFY_SCRIPT = PROJECT_ROOT / "scripts" / "01_midterm_replication" / "05_verify_all.py"
 
     def test_01_verification_script_exists_or_contract_defined(self):
         """Xác minh kịch bản kiểm định tự động tồn tại tại scripts/05_verify_all.py."""

@@ -1,0 +1,13 @@
+cohort,cohort_description,model_id,model_name,oos_r2,oos_rmse,oos_mae
+NL,Netherlands Workforce (n=131),M1,Baseline 2-Step SEM,-0.36,0.7745,0.5965
+NL,Netherlands Workforce (n=131),M2,Finetuned Latent SEM,0.1168,0.6242,0.5092
+NL,Netherlands Workforce (n=131),M5,Standalone HistGBM,-0.0804,0.6904,0.5416
+NL,Netherlands Workforce (n=131),M7,Proposed Hybrid ISCB-XAI,0.1718,0.6044,0.5037
+EU,European 13-Country Workforce (n=254),M1,Baseline 2-Step SEM,-0.1564,0.6402,0.5476
+EU,European 13-Country Workforce (n=254),M2,Finetuned Latent SEM,0.5351,0.4059,0.334
+EU,European 13-Country Workforce (n=254),M5,Standalone HistGBM,0.4172,0.4545,0.382
+EU,European 13-Country Workforce (n=254),M7,Proposed Hybrid ISCB-XAI,0.6016,0.3758,0.2806
+IN,India Financial Workforce (n=376),M1,Baseline 2-Step SEM,-0.3101,0.4328,0.3569
+IN,India Financial Workforce (n=376),M2,Finetuned Latent SEM,0.0395,0.3706,0.2669
+IN,India Financial Workforce (n=376),M5,Standalone HistGBM,-0.0782,0.3926,0.2871
+IN,India Financial Workforce (n=376),M7,Proposed Hybrid ISCB-XAI,0.0893,0.3609,0.2556

@@ -1,0 +1,4 @@
+config_id,data_state,leakage_protocol,model_architecture,apparent_in_sample_r2,true_out_of_sample_r2,leakage_overoptimism_gap,oos_rmse,oos_mae
+Config 1 (Raw Data + Leaky Pipeline),"Raw Uncleaned (N=842, with Qualtrics '6' & Outliers)",LEAKY (Full-Sample Scaling/Scoring + Subscale Leakage),Unregularized 2-Step Path OLS,0.5514,0.3572,0.1942,0.5743,0.4654
+Config 2 (Clean Data + Zero-Leakage + Baseline 2-Step SEM),"Clean Empirical Data (N=761, Sanitized)",ZERO-LEAKAGE (Strict Out-of-Fold Fit-on-Train Only),Baseline Equal-Weight 2-Step Path Model,0.3665,0.3517,0.0148,0.5767,0.4618
+Config 3 (Clean Data + Zero-Leakage + Finetuned Multigroup SEM),"Clean Empirical Data (N=761, Sanitized)",ZERO-LEAKAGE (Out-of-Fold Empirical Bayes Latent Scoring),Finetuned Multigroup Regularized SEM (MI + L2 Tuned),0.5873,0.5758,0.0115,0.4665,0.3581
