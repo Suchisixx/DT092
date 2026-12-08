@@ -37,7 +37,7 @@ if hasattr(sys.stderr, "reconfigure"):
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EMP_DIR = REPO_ROOT / "docs" / "02_datasets_and_provenance" / "raw_data"
-OUT_DIR = REPO_ROOT / "results" / "real_world_hybrid"
+OUT_DIR = REPO_ROOT / "results" / "real_world_hybrid" / "03_sem_and_leakage"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 CONSTRUCTS = ["NORM", "AWARE", "KNOW", "COMM", "ATT", "RESP"]

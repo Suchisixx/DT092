@@ -1,24 +1,17 @@
-# DATASET DECLARATION: ETHICAL DISCLOSURE & SYNTHETIC DATA NOTICE
+# Tuyên Bố Minh Bạch Nguồn Gốc Dữ Liệu Tổng Hợp (Dataset Provenance Declaration)
 
-**Project:** DT092 Information Security Culture & Phishing-Reporting Multigroup SEM Replication  
-**Reference Paper:** Petrič, G., & Just, J. N. (2025). *Information security culture and phishing-reporting model: structural equivalence across Germany, UK, and USA*. *Journal of Cybersecurity*, 11(1), tyaf011. DOI: [10.1093/cybsec/tyaf011](https://academic.oup.com/cybersecurity/article/11/1/tyaf011/8128837)  
-**File Associated:** `data/synthetic_multigroup.csv`  
+## 1. Bản Chất Dữ Liệu (Dữ Liệu Tổng Hợp / Synthetic Data)
+Tệp `data/synthetic_PetricJust2025_multigroup.csv` là tập dữ liệu **tổng hợp (synthetic data, not human survey)** được sinh theo cấu trúc toán học bằng mô hình nhân tố tuyến tính kết hợp Gaussian copula. Tập dữ liệu này **không phải** dữ liệu khảo sát thu thập từ nhân viên thật và không cấu thành dữ liệu điều tra thực địa mới.
 
----
+## 2. Cơ Sở Tham Số Hóa
+Toàn bộ tham số sinh dữ liệu (cỡ mẫu theo quốc gia, hệ số tải nhân tố chuẩn hóa, phương sai sai số đặc thù, hệ số đường dẫn cấu trúc theo nhóm và phân phối biến mục tiêu) được dẫn xuất từ các thống kê công bố trong:
+- Petrič, G., và Just, J. N. (2025). Information security culture and phishing-reporting model: structural equivalence across Germany, UK, and USA. Journal of Cybersecurity, 11(1), tyaf011.
 
-## 1. Non-Misrepresentation Guarantee
-This dataset comprises **entirely synthetic, computer-simulated records** generated via a two-layer hierarchical Gaussian-copula latent variable model.
+## 3. Thông Số Cấu Trúc Tập Dữ Liệu
+- **Tổng cỡ mẫu:** N = 1.017 (Germany = 306, UK = 205, USA = 506), tái lập chính xác phân bổ cỡ mẫu của bài báo gốc.
+- **Hạt giống (Seed):** `20261029` (tất định 100%).
+- **Số cột (28 cột):** `respondent_id`, `country`, 24 biến quan sát Likert (4 biến cho mỗi nhân tố `NORM`, `AWARE`, `KNOW`, `COMM`, `ATT`, `RESP`), biến công cụ `TOOL` (nhị phân 0 hoặc 1) và biến kết quả `REPORT` (Likert 1 đến 5).
+- **Biến mã hóa ngược (Reverse-coded):** `{KNOW3, AWARE3, NORM3, ATT2, ATT3}` được thiết kế đảo chiều và quy đổi ngược trước khi chạy CFA và SEM.
 
-- **NOT Empirical Survey Data:** This dataset does **NOT** contain genuine empirical survey responses from actual human participants in Germany, the United Kingdom, or the United States.
-- **No Human Subjects / Telemetry:** No individual privacy, organizational IT infrastructure, or corporate telemetry was sampled, collected, or exposed.
-- **Academic Simulation Purpose:** The dataset was constructed solely to evaluate structural equation modeling (SEM), confirmatory factor analysis (CFA), and measurement invariance algorithms against published statistical benchmarks.
-
----
-
-## 2. Sample Structure & Provenance
-- **Total Sample Size:** $N = 1,017$ respondents
-  - **Germany (`DE`):** $n = 306$ ($30.09\%$)
-  - **United Kingdom (`UK`):** $n = 205$ ($20.16\%$)
-  - **United States (`US`):** $n = 506$ ($49.75\%$)
-- **Indicator Dimensions:** 24 survey indicators across 6 latent constructs (`NORM`, `AWARE`, `KNOW`, `COMM`, `ATT`, `RESP`), 1 binary tool presence indicator (`TOOL`), and 1 terminal phishing-reporting frequency indicator (`REPORT`).
-- **Reverse Coding Recoding:** Items `KNOW3`, `AWARE3`, `NORM3`, `ATT2`, and `ATT3` were reverse-worded in the operational questionnaire and recoded ($X_{\text{recoded}} = 6 - X_{\text{raw}}$) to ensure uniform positive alignment with theoretical constructs.
+## 4. Phạm Vi Sử Dụng Hợp Lệ
+Tập dữ liệu tổng hợp này chỉ dùng cho mục đích tái lập có chọn lọc, kiểm thử pipeline CFA/SEM đa nhóm, kiểm định bất biến đo lường và kiểm định độ bền kỹ thuật trong giai đoạn giữa kỳ. Đối với nghiên cứu thực nghiệm cuối kỳ, hệ thống sử dụng tập dữ liệu thực tế sạch (`data/real_clean_NL_zenodo15579213_EU_mendeley59tp8sdgr8_IN_mendeleyd85b23hvpw.csv`).

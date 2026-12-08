@@ -1,0 +1,6 @@
+model_id,model_name,r2_mean,r2_sd,rmse_mean,rmse_sd,mae_mean,spearman_mean,auc_mean,auc_sd,f1_mean,gain_vs_petric2025_pct
+L1_PetricJust2025,1. Petrič và Just (2025) - ISCB Baseline (Bài báo gốc),0.3539,0.0082,0.5757,0.0037,0.4608,0.5808,0.8969,0.0034,0.9236,0.0
+L2_Gan2024_RAT_HSM,"2. Gan, Lee và Liew (2024) - Cyber-RAT và HSM",0.3287,0.004,0.5869,0.0018,0.4691,0.5553,0.8822,0.0027,0.9205,-7.13
+L3_Jalali2020_TPB,3. Jalali và cộng sự (2020) - TPB cốt lõi,0.2627,0.0022,0.6151,0.0009,0.5109,0.4793,0.8892,0.0016,0.9176,-25.76
+L4_Finetuned_SEM,4. Finetuned Latent SEM (MI + Regularization),0.6211,0.0048,0.4409,0.0028,0.3368,0.7403,0.973,0.0009,0.97,75.49
+L5_Proposed_Hybrid,5. Proposed Hybrid ISCB-XAI Framework (Đề xuất),0.6607,0.0063,0.4172,0.0039,0.3088,0.767,0.977,0.0022,0.9745,86.7

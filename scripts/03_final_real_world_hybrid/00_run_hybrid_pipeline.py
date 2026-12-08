@@ -1,10 +1,7 @@
 """
-================================================================================
-TỆP: scripts/03_final_real_world_hybrid/00_run_hybrid_pipeline.py
 MỤC ĐÍCH:
-  - Trình điều phối thực thi trọn gói 5 giai đoạn của Khung Lai Thực nghiệm
+  - Trình điều phối thực thi 5 giai đoạn của Khung Lai Thực nghiệm
     ISCB-XAI (Real-World Empirical Data + Zero-Leakage + Finetuned SEM + Hybrid ML/XAI).
-================================================================================
 """
 
 from __future__ import annotations
@@ -28,7 +25,9 @@ STEPS = [
     ("Stage 2: Real Data CFA, Reliability, HTMT & Descriptives", ["scripts/03_final_real_world_hybrid/02_real_cfa_and_invariance.py"]),
     ("Stage 3: Finetuned SEM, Multigroup Wald & Data Leakage Ablation", ["scripts/03_final_real_world_hybrid/03_finetuned_sem_and_leakage_ablation.py"]),
     ("Stage 4: Hybrid ISCB-XAI Framework Benchmark & Exact SHAP Explainability", ["scripts/03_final_real_world_hybrid/04_hybrid_sem_ml_xai_framework.py"]),
-    ("Stage 5: Automated Verification of Real-World Hybrid Framework", ["scripts/03_final_real_world_hybrid/05_verify_real_hybrid.py"]),
+    ("Stage 5: 3 Literature Baselines (5 Core Papers) & 5-Seed Stability", ["scripts/03_final_real_world_hybrid/07_literature_baselines_and_multiseed.py"]),
+    ("Stage 6: Generate Clean Data & Benchmark Figures (300 DPI)", ["scripts/03_final_real_world_hybrid/06_generate_final_visuals.py"]),
+    ("Stage 7: Automated Verification of Real-World Hybrid Framework", ["scripts/03_final_real_world_hybrid/05_verify_real_hybrid.py"]),
 ]
 
 
